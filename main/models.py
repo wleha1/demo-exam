@@ -1,4 +1,19 @@
 from django.db import models
+from django.contrib.auth.models import AbstractUser
+
+class User(AbstractUser):
+    ROLE_CHOICES = [
+        ('admin', 'Администратор'),
+        ('manager', 'Менеджер'),
+        ('user', 'Клиент'),
+    ]
+
+    full_name = models.CharField(max_length=50, verbose_name='ФИО')
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='user', verbose_name='Роль')
+
+    def __str__(self):
+        return f"{self.full_name} - {self.username}"
+
 
 class Product(models.Model):
     sku = models.CharField(max_length=20, verbose_name='Артикул')
